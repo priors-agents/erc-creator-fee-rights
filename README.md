@@ -9,8 +9,11 @@ while it owes.
 Every credit to a stream is logged in the transaction where the fee accrues, so a lender can recount `accruedTotal`
 from logs instead of taking the launchpad's figure.
 
-**Status: draft, submitted as [ethereum/ERCs#2103](https://github.com/ethereum/ERCs/pull/2103).** The text is in
-[`ERCS/erc-8459.md`](ERCS/erc-8459.md). The editors assigned it ERC-8459 on 2026-10-27. Discussion: [Ethereum
+**Status: Draft, on ethereum/ERCs master:
+[`ERCS/erc-8459.md`](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8459.md).** Merged on 2026-12-01
+([ethereum/ERCs#2103](https://github.com/ethereum/ERCs/pull/2103)), then updated by
+[#2274](https://github.com/ethereum/ERCs/pull/2274). The copy in [`ERCS/erc-8459.md`](ERCS/erc-8459.md) is master's at
+`f0c21dec`. The editors assigned it ERC-8459 on 2026-10-27. Discussion: [Ethereum
 Magicians](https://ethereum-magicians.org/t/erc-8459-creator-fee-rights/30027).
 
 ## Why
