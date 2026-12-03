@@ -183,13 +183,13 @@ contract CreatorFeeEscrowTest is Test {
     }
 
     function test_accrue_creditsWhatArrived() public {
-        FeeOnTransferToken fot = new FeeOnTransferToken();
-        uint256 credited = _payIn(fot, token, 100e6);
+        FeeOnTransferToken feeToken = new FeeOnTransferToken();
+        uint256 credited = _payIn(feeToken, token, 100e6);
 
         assertEq(credited, 49.5e6); // half of the 99e6 that arrived
-        assertEq(escrow.accruedTotal(token, address(fot)), 49.5e6);
-        assertEq(escrow.claim(token, address(fot)), 49.5e6); // and all of it can be paid
-        assertEq(fot.balanceOf(address(escrow)), 0);
+        assertEq(escrow.accruedTotal(token, address(feeToken)), 49.5e6);
+        assertEq(escrow.claim(token, address(feeToken)), 49.5e6); // and all of it can be paid
+        assertEq(feeToken.balanceOf(address(escrow)), 0);
     }
 
     // ------------------------------------------------------------- the creator share
@@ -352,22 +352,22 @@ contract CreatorFeeEscrowTest is Test {
     }
 
     function test_claim_inAnAssetThatChargesOnTransfer_sendsAndReportsTheAmountSent() public {
-        FeeOnTransferToken fot = new FeeOnTransferToken();
+        FeeOnTransferToken feeToken = new FeeOnTransferToken();
         address other = launchpad.launch(stranger);
-        _payIn(fot, token, 100e6); // 99e6 arrive, 49.5e6 credited
-        _payIn(fot, other, 100e6); // a second stream in the same asset
-        uint256 before = fot.balanceOf(creator);
+        _payIn(feeToken, token, 100e6); // 99e6 arrive, 49.5e6 credited
+        _payIn(feeToken, other, 100e6); // a second stream in the same asset
+        uint256 before = feeToken.balanceOf(creator);
 
         vm.expectEmit(true, true, true, true, address(escrow));
-        emit CreatorFeesClaimed(token, creator, address(fot), 49.5e6);
-        uint256 sent = escrow.claim(token, address(fot));
+        emit CreatorFeesClaimed(token, creator, address(feeToken), 49.5e6);
+        uint256 sent = escrow.claim(token, address(feeToken));
 
         assertEq(sent, 49.5e6);
-        assertEq(fot.balanceOf(creator) - before, 49.005e6); // the asset keeps 1% of what was sent
-        assertEq(escrow.claimable(token, address(fot)), 0);
-        assertEq(escrow.accruedTotal(token, address(fot)), 49.5e6);
-        assertEq(fot.balanceOf(address(escrow)), escrow.claimable(other, address(fot))); // only the other stream is left
-        assertEq(escrow.claimable(other, address(fot)), 49.5e6);
+        assertEq(feeToken.balanceOf(creator) - before, 49.005e6); // the asset keeps 1% of what was sent
+        assertEq(escrow.claimable(token, address(feeToken)), 0);
+        assertEq(escrow.accruedTotal(token, address(feeToken)), 49.5e6);
+        assertEq(feeToken.balanceOf(address(escrow)), escrow.claimable(other, address(feeToken))); // only the other stream is left
+        assertEq(escrow.claimable(other, address(feeToken)), 49.5e6);
     }
 
     function test_claim_withNothingClaimable_returnsZero_andDoesNothing() public {
